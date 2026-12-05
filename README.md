@@ -52,16 +52,19 @@ acervo-cultural/
 │       ├── 02_cadastro_usuario/
 │       │   ├── index.html                            # Página de registro de usuários
 │       │   ├── style.css                             # Estilos do formulário de cadastro
-│       │   └── script.js                             # Validação HTML5 nativa e Expressões Regulares (RegEx)
+│       │   └── script.js                             # Validação HTML5/RegEx e persistência de usuários
 │       ├── 03_area_membros_sem_obras/
 │       │   ├── index.html                            # Painel do membro (estado inicial vazio)
-│       │   └── style.css                             # Estilos da área de membros (empty state)
+│       │   ├── style.css                             # Estilos da área de membros (empty state)
+│       │   └── script.js                             # Leitura de sessão do membro no Web Storage
 │       ├── 04_cadastro_obra/
 │       │   ├── index.html                            # Formulário de publicação de obras culturais
-│       │   └── style.css                             # Estilos do formulário de cadastro de obras
+│       │   ├── style.css                             # Estilos do formulário de cadastro de obras
+│       │   └── script.js                             # Validação HTML5/RegEx e persistência de obras
 │       └── 05_obras_cadastradas/
 │           ├── index.html                            # Área de membros com listagem de obras
-│           └── style.css                             # Estilos do catálogo de obras cadastradas
+│           ├── style.css                             # Estilos do catálogo de obras cadastradas
+│           └── script.js                             # Leitura e renderização dinâmica das obras do Web Storage
 ├── assets/
 │   ├── 01_arquivo_cultural_screenshot.png            # Protótipo/captura da tela inicial
 │   ├── 02_cadastro_usuario_screenshot.png            # Protótipo/captura da tela de cadastro de usuário
@@ -116,8 +119,9 @@ acervo-cultural/
 * [x] **ID 09 – Aplica técnicas de responsividade de imagens** usando **CSS** (object-fit, containers com unidades relativas).
   * **Comprovação:** Containers fluidos com `width: 100%`, `max-width: 100%`, `aspect-ratio: 3/4` e `aspect-ratio: 16/9`, combinados com `object-fit: cover` nas imagens internas.
   * **Arquivos e caminhos relativos:** [`app/style.css`](./app/style.css) (classes `.hero-image-container`, `.hero-image-container img`, `.featured-img-container`, `.featured-img-large`, `.featured-img-small`, `.featured-img-container img`) e [`app/pages/05_obras_cadastradas/style.css`](./app/pages/05_obras_cadastradas/style.css) (`.obra-placeholder`).
-* [ ] **ID 10 – Otimiza imagens** usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
-  * **Situação atual / Pendência:** As imagens atuais utilizam tags `<img>` simples e arquivos `.png`. Falta converter imagens para `.webp` e implementar `<picture>` / `srcset` ou parâmetros adaptativos via Cloudinary.
+* [x] **ID 10 – Otimiza imagens** usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
+  * **Comprovação:** Transformações adaptativas do Cloudinary (`f_auto,q_auto,c_fill,ar_16:9` para entrega automática em WebP/AVIF) e geração de `srcset` responsivo (`400w`, `800w`, `1200w`) + `sizes` e `loading="lazy"` nos cards de obras.
+  * **Arquivos e caminhos relativos:** [`app/js/config.js`](./app/js/config.js) (`buildCloudinaryUrl`, `buildCloudinarySrcSet`) e [`app/pages/05_obras_cadastradas/script.js`](./app/pages/05_obras_cadastradas/script.js) (`buildCoverMarkup`).
 
 ---
 
@@ -125,32 +129,34 @@ acervo-cultural/
 
 * [x] **ID 11 - Implementa validação HTML nativa** (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
   * **Comprovação:**
-    * **Atributos HTML5:** `required`, `type="text"`, `type="email"`, `type="tel"`, `type="date"`, `type="password"`, `minlength="3"`, `minlength="10"`, `minlength="8"`, `min="1900-01-01"`, `max="2026-12-31"` e `pattern="^\(?\d{2}\)?[\s-]?\d{4,5}-?\d{4}$"` em [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html), além de `required` e `accept="image/png, image/jpeg"` em [`app/pages/04_cadastro_obra/index.html`](./app/pages/04_cadastro_obra/index.html).
-    * **Constraint Validation API e mensagens no cliente:** Tratamento em [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js) verificando `validity.valueMissing`, `validity.typeMismatch`, `validity.tooShort`, `validity.rangeUnderflow`, `validity.rangeOverflow` e `validity.patternMismatch`, aplicando `setCustomValidity()`, `checkValidity()`, classes `.input-error` / `.input-success` e mensagens em `<span class="validation-message" aria-live="polite">`.
+    * **Atributos HTML5:** `required`, `type="text"`, `type="email"`, `type="tel"`, `type="date"`, `type="password"`, `type="file"`, `minlength`, `maxlength`, `min="1900-01-01"`, `max="2026-12-31"`, `pattern` e `accept="image/png, image/jpeg"` em [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html) e [`app/pages/04_cadastro_obra/index.html`](./app/pages/04_cadastro_obra/index.html).
+    * **Constraint Validation API e mensagens no cliente:** Tratamento em [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js) e [`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js) verificando `validity.valueMissing`, `validity.typeMismatch`, `validity.tooShort`, `validity.tooLong`, `validity.rangeUnderflow`, `validity.rangeOverflow` e `validity.patternMismatch`, aplicando `setCustomValidity()`, `checkValidity()` e exibindo mensagens específicas de erro e sucesso no lado cliente.
 * [x] **ID 12 - Aplica expressões regulares (REGEX)** para validações customizadas (e-mail, telefone, datas, etc.).
-  * **Comprovação:** Objeto `expressoesRegulares` implementado em [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js) (linhas 8–12) validando:
-    * **Telefone (`phone`):** `/^\(?[1-9]{2}\)?\s?(?:9\d{4}|[2-8]\d{3})-?\d{4}$/` (além do atributo `pattern` em [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html)).
-    * **E-mail (`email`):** `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`.
-    * **Data de nascimento (`dob`):** `/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/`.
+  * **Comprovação:**
+    * **Cadastro de Usuário ([`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js)):** Objeto `expressoesRegulares` validando nome (`/^[A-Za-zÀ-ÖØ-öø-ÿ\s]{3,80}$/`), telefone (`/^\(?[1-9]{2}\)?\s?(?:9\d{4}|[2-8]\d{3})-?\d{4}$/`), e-mail (`/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`), data de nascimento (`/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/`) e senha (`/^(?=.*[A-Za-z])(?=.*\d).{8,64}$/`).
+    * **Cadastro de Obra ([`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js)):** Objeto `REGEX_OBRA` validando título editorial (`/^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.,;:!?"'()\-–—&]{3,120}$/`), extensão de imagem (`/\.(jpe?g|png)$/i`) e tipo MIME (`/^image\/(jpeg|png)$/i`).
 * [x] **ID 13 - Utiliza elementos de seleção em formulários** (checkbox, radio, select) para coleta de dados.
   * **Comprovação:**
-    * **Radio (`input[type="radio"]`):** Seletor de tipo de conta (`id="type-common"`, `name="account_type"`, `value="comum"`) em [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html).
-    * **Select (`<select>` / `<option>`):** Campo de seleção de categoria cultural (`id="obra-category"`, `class="form-select select-custom"`) com 7 opções em [`app/pages/04_cadastro_obra/index.html`](./app/pages/04_cadastro_obra/index.html).
+    * **Radio (`input[type="radio"]`):** Seletor de tipo de conta (`id="type-common"`, `name="account_type"`, `value="comum"`) coletado em [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html) e [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js).
+    * **Select (`<select>` / `<option>`):** Campo de seleção de categoria cultural (`id="obra-category"`, `class="form-select select-custom"`) com 7 opções validado e coletado em [`app/pages/04_cadastro_obra/index.html`](./app/pages/04_cadastro_obra/index.html) e [`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js).
 * [x] **ID 14 - Implementa leitura e escrita no Web Storage** (localStorage/sessionStorage) para persistir dados localmente.
-  * **Situação atual / Pendência:** Ainda não há leitura ou escrita em `localStorage` ou `sessionStorage` implementada nos scripts do projeto.
+  * **Comprovação:**
+    * **`localStorage` (`latina_usuarios`, `latina_usuario_atual`):** Persistência da lista de usuários cadastrados, verificação de duplicidade de e-mail e registro do usuário ativo.
+    * **`sessionStorage` (`latina_rascunho_usuario`, `latina_rascunho_obra`, `latina_usuario_atual`, cache da API pública):** Salvamento e restauração automática de rascunho dos formulários, manutenção da sessão ativa e cache temporário de consultas da biblioteca pública.
+  * **Arquivos e caminhos relativos:** [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js), [`app/pages/03_area_membros_sem_obras/script.js`](./app/pages/03_area_membros_sem_obras/script.js), [`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js), [`app/pages/05_obras_cadastradas/script.js`](./app/pages/05_obras_cadastradas/script.js) e [`app/js/gutenberg-api.js`](./app/js/gutenberg-api.js).
 
 ---
 
 ### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web
 
 * [x] **ID 15 - Configura ambiente com Node.js e NPM** para gerenciamento de pacotes e dependências.
-  * **Comprovação:** Projeto configurado com [`package.json`](./package.json) e [`package-lock.json`](./package-lock.json), gerenciando dependências de produção (`bootstrap`, `jquery`, `uuid`) e de desenvolvimento (`gh-pages`), com importação local do Bootstrap via `node_modules/`.
+  * **Comprovação:** Projeto configurado com [`package.json`](./package.json) e [`package-lock.json`](./package-lock.json), gerenciando dependências de produção (`bootstrap`, `jquery`, `jquery-mask-plugin`, `json-server`, `uuid`) e de desenvolvimento (`gh-pages`), com importação local via `node_modules/`.
 * [x] **ID 16 - Utiliza boas práticas de versionamento** no [Git](https://moodle.utfpr.edu.br/mod/url/view.php?id=1514436 "Git")/[GitHub](https://moodle.utfpr.edu.br/mod/url/view.php?id=2050195 "GitHub") (branch main ou branches específicos, uso de .gitignore).
   * **Comprovação:** Repositório versionado na branch `main`, integrado ao GitHub, com histórico de commits semânticos e arquivo [`.gitignore`](./.gitignore) configurado para ignorar `node_modules/`, `.env`, `.env.local`, logs e diretórios de build.
 * [x] **ID 17 - Mantém um README.md padronizado**, conforme template da disciplina, com checklist preenchido.
   * **Comprovação:** Documentação estruturada neste arquivo [`README.md`](./README.md), contendo descrição do projeto, tecnologias, árvore de diretórios, instruções de execução e checklist detalhado com evidências reais por arquivo.
 * [x] **ID 18 - Organiza arquivos do projeto de forma modular**, seguindo padrão de exemplo fornecido.
-  * **Comprovação:** Estrutura modular organizada no diretório [`app/`](./app/) (com [`app/index.html`](./app/index.html) e [`app/style.css`](./app/style.css) para a página inicial), subpastas por página dentro de [`app/pages/`](./app/pages/) contendo seus respectivos arquivos `index.html`, `style.css` e `script.js`, e diretório [`assets/`](./assets/) para imagens.
+  * **Comprovação:** Estrutura modular organizada no diretório [`app/`](./app/) (com [`app/index.html`](./app/index.html), [`app/style.css`](./app/style.css) e módulos em [`app/js/`](./app/js/)), subpastas por página dentro de [`app/pages/`](./app/pages/) contendo seus respectivos arquivos `index.html`, `style.css` e `script.js`, e diretório [`assets/`](./assets/) para imagens.
 * [ ] **ID 19 - Configura linters e formatadores** (ESLint, Prettier) para manter qualidade e padronização do código.
   * **Situação atual / Pendência:** ESLint e Prettier ainda não foram instalados ou configurados no projeto.
 
@@ -158,21 +164,26 @@ acervo-cultural/
 
 ### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web
 
-* [ ] **ID 20 - Utiliza jQuery** para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
-  * **Situação atual / Pendência:** O pacote `jquery` está instalado no [`package.json`](./package.json), mas ainda não foi importado ou utilizado em scripts nas páginas.
-* [ ] **ID 21 - Integra e configura um plugin jQuery** relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
-  * **Situação atual / Pendência:** Nenhum plugin jQuery ou biblioteca de funções JavaScript foi integrado às páginas até o momento.
+* [x] **ID 20 - Utiliza jQuery** para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
+  * **Comprovação:** Importação local de `jquery.min.js` (`v4.0.0`) e uso de manipulação de DOM, eventos (`.on()`), alternância de visibilidade de senha, animações (`.fadeIn()`, `$('html, body').animate()`).
+  * **Arquivos e caminhos relativos:** [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html), [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js), [`app/pages/04_cadastro_obra/index.html`](./app/pages/04_cadastro_obra/index.html), [`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js), [`app/index.html`](./app/index.html) e [`app/js/home.js`](./app/js/home.js).
+* [x] **ID 21 - Integra e configura um plugin jQuery** relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+  * **Comprovação:** Instalação do pacote `jquery-mask-plugin` no [`package.json`](./package.json) e configuração da máscara dinâmica de telefone brasileiro (10 ou 11 dígitos) com `$phone.mask(...)` e `$phone.cleanVal()`.
+  * **Arquivos e caminhos relativos:** [`package.json`](./package.json), [`app/pages/02_cadastro_usuario/index.html`](./app/pages/02_cadastro_usuario/index.html) e [`app/pages/02_cadastro_usuario/script.js`](./app/pages/02_cadastro_usuario/script.js).
 
 ---
 
 ### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente
 
-* [ ] **ID 22 - Realiza requisições assíncronas para uma API fake** (ex.: JSON Server) para persistir dados de um formulário.
-  * **Situação atual / Pendência:** Ainda não há servidor JSON Server configurado nem requisições assíncronas de envio (`POST`/`PUT`) implementadas.
-* [ ] **ID 23 - Realiza requisições assíncronas para uma API fake** para exibir dados na página.
-  * **Situação atual / Pendência:** As obras exibidas em [`app/pages/05_obras_cadastradas/index.html`](./app/pages/05_obras_cadastradas/index.html) são estáticas no HTML; falta implementar busca assíncrona (`GET`) em API fake.
-* [ ] **ID 24 - Realiza requisições assíncronas para APIs públicas reais** (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
-  * **Situação atual / Pendência:** A integração com a *Project Gutenberg Free Books API* está especificada na documentação, mas ainda não foi implementada em JavaScript.
+* [x] **ID 22 - Realiza requisições assíncronas para uma API fake** (ex.: JSON Server) para persistir dados de um formulário.
+  * **Comprovação:** Servidor fake `json-server` configurado via script `npm run api` (`json-server app/db.json --port 3001`) e envio assíncrono (`POST /obras` com `fetch`) do formulário de cadastro de obras com upload de capa no Cloudinary.
+  * **Arquivos e caminhos relativos:** [`package.json`](./package.json), [`app/db.json`](./app/db.json), [`app/js/config.js`](./app/js/config.js) e [`app/pages/04_cadastro_obra/script.js`](./app/pages/04_cadastro_obra/script.js).
+* [x] **ID 23 - Realiza requisições assíncronas para uma API fake** para exibir dados na página.
+  * **Comprovação:** Consulta assíncrona (`GET /obras` com `fetch`) ao JSON Server para renderizar dinamicamente os cards de obras cadastradas (com imagens do Cloudinary, contador e tratamento de estados de carregamento/vazio/erro).
+  * **Arquivos e caminhos relativos:** [`app/pages/05_obras_cadastradas/index.html`](./app/pages/05_obras_cadastradas/index.html), [`app/pages/05_obras_cadastradas/script.js`](./app/pages/05_obras_cadastradas/script.js) e [`app/pages/03_area_membros_sem_obras/script.js`](./app/pages/03_area_membros_sem_obras/script.js).
+* [x] **ID 24 - Realiza requisições assíncronas para APIs públicas reais** (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+  * **Comprovação:** Integração assíncrona com a API pública gratuita **Gutendex (Project Gutenberg)** com fallback automático para a **Open Library API**, exibindo livros em cards responsivos com busca parcial (*debounce*), filtros por idioma, paginação, modal Bootstrap de detalhes e tratamento completo de erros e *timeout*.
+  * **Arquivos e caminhos relativos:** [`app/js/config.js`](./app/js/config.js), [`app/js/gutenberg-api.js`](./app/js/gutenberg-api.js), [`app/js/home.js`](./app/js/home.js) e [`app/index.html`](./app/index.html).
 
 ---
 
