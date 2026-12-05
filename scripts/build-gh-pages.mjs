@@ -8,16 +8,32 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
 const vendorFiles = [
-  'node_modules/bootstrap/dist/css/bootstrap.min.css',
-  'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
-  'node_modules/jquery/dist/jquery.min.js',
-  'node_modules/jquery-mask-plugin/dist/jquery.mask.min.js'
+  'bootstrap/dist/css/bootstrap.min.css',
+  'bootstrap/dist/js/bootstrap.bundle.min.js',
+  'jquery/dist/jquery.min.js',
+  'jquery-mask-plugin/dist/jquery.mask.min.js'
 ];
+
+function rewriteHtmlVendorPaths(dir) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      rewriteHtmlVendorPaths(fullPath);
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      const html = fs.readFileSync(fullPath, 'utf8');
+      const updated = html.replace(/(["'](?:\.\.\/)+)node_modules\//g, '$1vendor/');
+      if (updated !== html) {
+        fs.writeFileSync(fullPath, updated, 'utf8');
+      }
+    }
+  }
+}
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-// Desabilita o Jekyll no GitHub Pages para servir node_modules/ sem bloqueio
+// Desabilita o Jekyll no GitHub Pages
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
 // Página raiz que redireciona automaticamente para ./app/index.html
@@ -49,15 +65,18 @@ if (fs.existsSync(path.join(rootDir, 'assets'))) {
   fs.cpSync(path.join(rootDir, 'assets'), path.join(distDir, 'assets'), { recursive: true });
 }
 
-// Copia apenas os arquivos estáticos de vendor necessários para as páginas
+// Copia os arquivos de vendor para dist/vendor/ (evitando bloqueio de node_modules/ pelo gh-pages)
 for (const relPath of vendorFiles) {
-  const src = path.join(rootDir, relPath);
-  const dest = path.join(distDir, relPath);
+  const src = path.join(rootDir, 'node_modules', relPath);
+  const dest = path.join(distDir, 'vendor', relPath);
   if (!fs.existsSync(src)) {
-    throw new Error(`Arquivo de dependência ausente: ${relPath}`);
+    throw new Error(`Arquivo de dependência ausente: node_modules/${relPath}`);
   }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
 }
 
-console.log('Build para GitHub Pages gerado com sucesso em dist/');
+// Reescreve caminhos de node_modules/ para vendor/ apenas na saída dist/
+rewriteHtmlVendorPaths(path.join(distDir, 'app'));
+
+console.log('Build para GitHub Pages gerado com sucesso em dist/ (com vendor/)');
