@@ -57,12 +57,14 @@
             </div>
 
             <!-- Form -->
-            <form action="#" method="POST" onsubmit="return false;" class="d-flex flex-column gap-4">
+            <form id="form-cadastro-obra" action="#" method="POST" novalidate class="d-flex flex-column gap-4">
 
               <!-- Título da Obra -->
               <div class="form-group-custom">
                 <label class="form-label label-custom" for="obra-title">Título da Obra</label>
-                <input type="text" id="obra-title" name="title" class="form-control input-custom rounded-0" placeholder="Ex.: Macondo em Sombras, Canto Geral, Retratos Urbanos..." required>
+                <input type="text" id="obra-title" name="title" class="form-control input-custom rounded-0" placeholder="Ex.: Macondo em Sombras, Canto Geral, Retratos Urbanos..." required minlength="3" maxlength="120" pattern="^[A-Za-zÀ-ÖØ-öø-ÿ0-9\s.,;:!?&quot;'()\-–—&amp;]{3,120}$">
+                <div class="invalid-feedback" id="title-error">Informe um título válido (entre 3 e 120 caracteres).</div>
+                <div class="valid-feedback">Título válido.</div>
               </div>
 
               <!-- Categoria -->
@@ -78,29 +80,42 @@
                   <option value="poema">Poesia &amp; Ensaio</option>
                   <option value="outro">Outro formato cultural</option>
                 </select>
+                <div class="invalid-feedback" id="category-error">Selecione uma categoria cultural para a obra.</div>
+                <div class="valid-feedback">Categoria selecionada.</div>
               </div>
 
               <!-- Descrição -->
               <div class="form-group-custom">
-                <label class="form-label label-custom" for="obra-description">Descrição da Obra</label>
-                <textarea id="obra-description" name="description" class="form-control textarea-custom rounded-0" placeholder="Descreva o contexto, a pesquisa, influências e a inspiração por trás da sua obra..." rows="4" required></textarea>
+                <div class="d-flex justify-content-between align-items-baseline">
+                  <label class="form-label label-custom" for="obra-description">Descrição da Obra</label>
+                  <small id="desc-counter" class="text-secondary" style="font-size: 0.75rem;">0 / 1000 caracteres (mín. 20)</small>
+                </div>
+                <textarea id="obra-description" name="description" class="form-control textarea-custom rounded-0" placeholder="Descreva o contexto, a pesquisa, influências e a inspiração por trás da sua obra..." rows="4" required minlength="20" maxlength="1000"></textarea>
+                <div class="invalid-feedback" id="description-error">A descrição deve ter entre 20 e 1000 caracteres.</div>
+                <div class="valid-feedback">Descrição válida.</div>
               </div>
 
               <!-- Imagem de Capa -->
               <div class="form-group-custom">
                 <label class="form-label label-custom" for="obra-file">Imagem de Capa</label>
-                <div class="upload-zone d-flex flex-column align-items-center justify-content-center" onclick="document.getElementById('obra-file').click();">
+                <div id="upload-zone" class="upload-zone d-flex flex-column align-items-center justify-content-center" onclick="document.getElementById('obra-file').click();">
                   <input type="file" id="obra-file" name="cover" accept="image/png, image/jpeg" class="d-none">
-                  <div class="upload-icon">
+                  <img id="upload-preview" class="upload-preview d-none mb-3" alt="Pré-visualização da imagem de capa">
+                  <div id="upload-icon" class="upload-icon">
                     <span class="material-symbols-outlined fs-2">upload</span>
                   </div>
-                  <div class="upload-main-text">Clique para enviar a imagem de capa</div>
-                  <p class="upload-subtext">Formatos suportados: PNG ou JPEG (Máx. 5MB). Proporção recomendada 3:2 ou 4:3.</p>
+                  <div id="upload-main-text" class="upload-main-text">Clique ou arraste para enviar a imagem de capa</div>
+                  <p class="upload-subtext">Formatos suportados: PNG ou JPEG (Máx. 5MB). Proporção recomendada 16:9 ou 4:3.</p>
                 </div>
+                <div class="invalid-feedback d-block d-none" id="file-error">Arquivo inválido. Envie apenas imagem nos formatos PNG ou JPG/JPEG (máx. 5MB).</div>
+                <div class="valid-feedback d-block d-none" id="file-success">Imagem de capa validada com sucesso.</div>
               </div>
 
+              <!-- Feedback Global (Erro / Sucesso) -->
+              <div id="obra-form-feedback" class="d-none p-3 border text-center" role="alert" aria-live="polite" style="font-size: 0.875rem;"></div>
+
               <!-- Botão Submeter -->
-              <button type="submit" class="btn btn-primary-custom btn-submit-obra w-100 py-3 mt-2 text-uppercase rounded-0">
+              <button type="submit" id="btn-submit-obra" class="btn btn-primary-custom btn-submit-obra w-100 py-3 mt-2 text-uppercase rounded-0">
                 Publicar Obra no Acervo
               </button>
 
@@ -122,9 +137,9 @@
         <span class="footer-brand font-headline">LATINA</span>
 
         <nav class="d-flex flex-wrap gap-4">
-          <a href="#" class="footer-link">Arquivos</a>
+          <a href="../05_obras_cadastradas/index.html" class="footer-link">Arquivos</a>
           <a href="#" class="footer-link">Sobre</a>
-          <a href="#" class="footer-link">Submeter</a>
+          <a href="./index.html" class="footer-link">Submeter</a>
           <a href="#" class="footer-link">Legal</a>
         </nav>
 
@@ -135,5 +150,7 @@
 
   <!-- Bootstrap 5.3.3 JS Bundle -->
   <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="./script.js"></script>
 </body>
 </html>

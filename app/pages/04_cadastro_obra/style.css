@@ -206,9 +206,19 @@ h1, h2, h3, .font-headline, .font-serif {
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.upload-zone:hover {
+.upload-zone:hover,
+.upload-zone.drag-over {
   border-color: var(--terracotta);
   background-color: var(--paper-darker);
+}
+
+.upload-preview {
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--outline-variant);
+  display: block;
 }
 
 .upload-icon {
@@ -238,6 +248,11 @@ h1, h2, h3, .font-headline, .font-serif {
 .btn-submit-obra {
   font-size: 0.875rem;
   letter-spacing: 0.08em;
+}
+
+.btn-submit-obra:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* Footnote */
@@ -296,3 +311,45 @@ h1, h2, h3, .font-headline, .font-serif {
   text-underline-offset: 4px;
   color: var(--primary);
 }
+
+/* Estados de Validação (Design System Editorial) */
+.input-custom.is-invalid,
+.select-custom.is-invalid,
+.textarea-custom.is-invalid,
+.upload-zone.is-invalid {
+  border-color: var(--terracotta) !important;
+  box-shadow: none !important;
+}
+
+.input-custom.is-valid,
+.select-custom.is-valid,
+.textarea-custom.is-valid,
+.upload-zone.is-valid {
+  border-color: var(--deep-green) !important;
+  box-shadow: none !important;
+}
+
+.invalid-feedback {
+  color: var(--terracotta);
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+.valid-feedback {
+  color: var(--deep-green);
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+.feedback-error {
+  background-color: #fdf3f0;
+  border-color: var(--terracotta) !important;
+  color: var(--terracotta);
+}
+
+.feedback-success {
+  background-color: #eef5f2;
+  border-color: var(--deep-green) !important;
+  color: var(--deep-green);
+}
+
