@@ -7,6 +7,8 @@
   'use strict';
 
   const API_BASE_URL = 'http://localhost:3001';
+  const GUTENDEX_API_URL = 'https://gutendex.com/books/';
+  const OPEN_LIBRARY_API_URL = 'https://openlibrary.org/search.json';
 
   const CLOUDINARY = {
     CLOUD_NAME: 'mlofl8qo',
@@ -105,6 +107,8 @@
 
   global.LATINA_CONFIG = {
     API_BASE_URL,
+    GUTENDEX_API_URL,
+    OPEN_LIBRARY_API_URL,
     CLOUDINARY,
     CATEGORY_LABELS,
     isCloudinaryUrl,

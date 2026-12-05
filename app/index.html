@@ -20,16 +20,16 @@
 </button>
 <div class="collapse navbar-collapse" id="navbarContent">
 <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-3">
-<li class="nav-item"><a class="nav-link" href="#">Música</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Filmes</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Livros</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Artistas</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Lugares</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Cultura</a></li>
+<li class="nav-item"><a class="nav-link" href="#explore">Música</a></li>
+<li class="nav-item"><a class="nav-link" href="#explore">Filmes</a></li>
+<li class="nav-item"><a class="nav-link" href="#biblioteca-publica">Livros</a></li>
+<li class="nav-item"><a class="nav-link" href="#featured">Artistas</a></li>
+<li class="nav-item"><a class="nav-link" href="#origens">Lugares</a></li>
+<li class="nav-item"><a class="nav-link" href="#biblioteca-publica">Cultura</a></li>
 </ul>
 <div class="d-flex align-items-center gap-3 flex-wrap">
-<button class="btn btn-link p-0 text-dark text-decoration-none shadow-none"> <span class="material-symbols-outlined">search</span> </button>
-<a class="btn btn-primary-custom d-none d-md-inline-block" href="#">Explore</a>
+<button id="btn-navbar-search" type="button" aria-label="Pesquisar obras na biblioteca pública" class="btn btn-link p-0 text-dark text-decoration-none shadow-none"> <span class="material-symbols-outlined">search</span> </button>
+<a class="btn btn-primary-custom d-none d-md-inline-block" href="./pages/05_obras_cadastradas/index.html">Explore</a>
 <a class="btn btn-primary-custom d-md-inline-block" href="./pages/02_cadastro_usuario/index.html">Login / Cadastrar</a></div>
 </div>
 </div>
@@ -43,7 +43,7 @@
 <h1 class="hero-title">A América Latina, contada por suas referências.</h1>
 <p class="hero-text">Explore músicas, filmes, livros, artistas, lugares e histórias que ajudam a construir a cultura latino-americana.</p>
 <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
-<a class="btn btn-primary-custom text-center py-3 px-4 px-md-5" href="#explore">Explorar a latina</a>
+<a class="btn btn-primary-custom text-center py-3 px-4 px-md-5" href="#biblioteca-publica">Explorar a biblioteca</a>
 <a class="btn btn-outline-custom text-center py-3 px-4 px-md-5" href="#featured">Ver destaques</a>
 </div>
 </div>
@@ -60,7 +60,7 @@
 <div class="row g-4">
 <!-- Music -->
 <div class="col-md-6 col-lg-4">
-<a class="category-card" href="#">
+<a class="category-card" href="#featured">
 <div class="decor" style="background-color: var(--terracotta);"></div>
 <span class="category-label" style="color: var(--terracotta);">Som &amp; Ritmo</span>
 <h3 class="category-title font-headline">Música</h3>
@@ -69,7 +69,7 @@
 </div>
 <!-- Cinema -->
 <div class="col-md-6 col-lg-4">
-<a class="category-card" href="#">
+<a class="category-card" href="#featured">
 <div class="decor" style="background-color: var(--petrol-blue);"></div>
 <span class="category-label" style="color: var(--petrol-blue);">Luz &amp; Sombra</span>
 <h3 class="category-title font-headline">Cinema</h3>
@@ -78,7 +78,7 @@
 </div>
 <!-- Literature -->
 <div class="col-md-6 col-lg-4">
-<a class="category-card" href="#">
+<a class="category-card" href="#biblioteca-publica">
 <div class="decor" style="background-color: var(--deep-green);"></div>
 <span class="category-label" style="color: var(--deep-green);">Palavra &amp; Memória</span>
 <h3 class="category-title font-headline">Literatura</h3>
@@ -92,7 +92,7 @@
 <div class="container-lg px-3 px-sm-4 px-lg-5">
 <div class="d-flex justify-content-between align-items-end mb-5">
 <h2 class="section-title m-0">Em destaque</h2>
-<a class="text-dark fw-semibold text-decoration-none d-none d-sm-block text-decoration-underline" href="#" style="text-underline-offset: 4px;">Ver arquivo completo</a>
+<a class="text-dark fw-semibold text-decoration-none d-none d-sm-block text-decoration-underline" href="./pages/05_obras_cadastradas/index.html" style="text-underline-offset: 4px;">Ver arquivo completo</a>
 </div>
 <div class="row g-5 align-items-start">
 <!-- Featured Item 1 -->
@@ -126,8 +126,80 @@
 </div>
 </div>
 </section>
+<!-- Biblioteca Pública (Gutendex / Project Gutenberg API) -->
+<section class="library-section" id="biblioteca-publica">
+<div class="container-lg px-3 px-sm-4 px-lg-5">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--outline-variant) !important;">
+<div>
+<span class="library-badge">Domínio Público · Project Gutenberg API</span>
+<h2 class="section-title mb-2">Biblioteca Pública Latino-Americana</h2>
+<p class="library-subtitle mb-0">Pesquise e leia gratuitamente livros em domínio público integrados em tempo real via API Gutendex.</p>
+</div>
+<span id="gutenberg-count" class="library-counter text-uppercase">CARREGANDO ACERVO...</span>
+</div>
+
+<!-- Barra de Busca e Filtros (US06 e US07) -->
+<div class="library-controls mb-4">
+<form id="gutenberg-search-form" class="row g-2 align-items-stretch mb-3" role="search" novalidate>
+<div class="col-12 col-md-8 col-lg-9">
+<label for="gutenberg-search-input" class="visually-hidden">Buscar livros ou autores</label>
+<div class="position-relative h-100">
+<span class="material-symbols-outlined library-search-icon" aria-hidden="true">search</span>
+<input id="gutenberg-search-input" type="search" class="form-control library-search-input rounded-0 h-100" placeholder="Buscar por título ou autor (ex.: Machado de Assis, Quixote, Bolivar)..." autocomplete="off">
+</div>
+</div>
+<div class="col-6 col-md-2 col-lg-2 d-grid">
+<button type="submit" class="btn btn-primary-custom py-2 text-uppercase">Buscar</button>
+</div>
+<div class="col-6 col-md-2 col-lg-1 d-grid">
+<button id="gutenberg-clear-btn" type="button" class="btn btn-outline-custom py-2 text-uppercase d-none" title="Limpar busca">Limpar</button>
+</div>
+</form>
+
+<!-- Filtros de Idioma -->
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar por idioma">
+<span class="library-filter-label">Idioma:</span>
+<button type="button" class="filter-chip active" data-lang="pt,es">Português &amp; Espanhol</button>
+<button type="button" class="filter-chip" data-lang="pt">Português</button>
+<button type="button" class="filter-chip" data-lang="es">Espanhol</button>
+<button type="button" class="filter-chip" data-lang="all">Todos</button>
+</div>
+
+<!-- Sugestões Rápidas de Autores -->
+<div class="d-flex flex-wrap align-items-center gap-2" aria-label="Autores sugeridos">
+<span class="library-filter-label">Sugestões:</span>
+<button type="button" class="suggestion-chip" data-query="Machado de Assis">Machado de Assis</button>
+<button type="button" class="suggestion-chip" data-query="José de Alencar">José de Alencar</button>
+<button type="button" class="suggestion-chip" data-query="Aluísio Azevedo">Aluísio Azevedo</button>
+<button type="button" class="suggestion-chip" data-query="Rubén Darío">Rubén Darío</button>
+<button type="button" class="suggestion-chip" data-query="Cervantes">Cervantes</button>
+</div>
+</div>
+</div>
+
+<!-- Grid Dinâmico de Livros -->
+<div id="gutenberg-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" aria-live="polite">
+<div class="col-12">
+<div class="library-state-box text-center">
+<p class="mb-0 text-secondary">Consultando o acervo público da API Gutendex...</p>
+</div>
+</div>
+</div>
+
+<!-- Controle "Ver mais desta página" + Paginação da API -->
+<div id="gutenberg-pagination" class="d-none flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-4 pt-4 border-top" style="border-color: var(--outline-variant) !important;">
+<div class="d-flex align-items-center gap-2">
+<button id="gutenberg-prev-btn" type="button" class="btn btn-outline-custom py-2 px-3 text-uppercase" disabled>← Anterior</button>
+<span id="gutenberg-page-info" class="library-page-info">Página 1</span>
+<button id="gutenberg-next-btn" type="button" class="btn btn-outline-custom py-2 px-3 text-uppercase" disabled>Próxima →</button>
+</div>
+<button id="gutenberg-show-more-btn" type="button" class="btn btn-primary-custom py-2 px-4 text-uppercase d-none">Mostrar mais desta página</button>
+</div>
+</div>
+</section>
 <!-- Da América Latina -->
-<section class="origins-section container-lg px-3 px-sm-4 px-lg-5">
+<section class="origins-section container-lg px-3 px-sm-4 px-lg-5" id="origens">
 <h2 class="origins-label">Origens</h2>
 <p class="origins-text font-headline">
             Brasil <span class="origins-dot">·</span> 
@@ -147,6 +219,26 @@
         </p>
 </section>
 </main>
+
+<!-- Modal de Detalhes da Obra (Bootstrap 5 Modal) -->
+<div class="modal fade" id="book-detail-modal" tabindex="-1" aria-labelledby="book-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content editorial-modal rounded-0">
+<div class="modal-header border-bottom px-4 py-3" style="border-color: var(--outline-variant) !important;">
+<div>
+<span class="book-tag mb-1 d-inline-block">Literatura · Domínio Público</span>
+<h3 class="modal-title font-headline fw-bold fs-4 text-dark" id="book-modal-title">Detalhes da obra</h3>
+</div>
+<button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body p-4" id="book-modal-body">
+</div>
+<div class="modal-footer border-top px-4 py-3 d-flex flex-wrap justify-content-between gap-2" style="border-color: var(--outline-variant) !important;" id="book-modal-footer">
+</div>
+</div>
+</div>
+</div>
+
 <!-- Footer -->
 <footer class="footer-custom mt-auto">
 <div class="container-lg px-3 px-sm-4 px-lg-5">
@@ -156,9 +248,9 @@
 <p class="footer-text m-0">© 2024 LATINA. An archival lens on Latin American heritage.</p>
 </div>
 <div class="col-md-6 d-flex flex-wrap justify-content-md-end gap-3 gap-md-4">
-<a class="footer-link" href="#">Archives</a>
-<a class="footer-link" href="#">About</a>
-<a class="footer-link" href="#">Submit</a>
+<a class="footer-link" href="./pages/05_obras_cadastradas/index.html">Archives</a>
+<a class="footer-link" href="#biblioteca-publica">Biblioteca</a>
+<a class="footer-link" href="./pages/04_cadastro_obra/index.html">Submit</a>
 <a class="footer-link" href="#">Legal</a>
 </div>
 </div>
@@ -166,8 +258,8 @@
 </footer>
 <!-- Bootstrap JS Bundle -->
 <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
-
+<script src="../node_modules/jquery/dist/jquery.min.js"></script>
+<script src="./js/config.js"></script>
+<script src="./js/gutenberg-api.js"></script>
+<script src="./js/home.js"></script>
 </body></html>
