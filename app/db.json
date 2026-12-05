@@ -1,0 +1,34 @@
+{
+  "usuarios": [],
+  "categorias": [
+    {
+      "id": "livro",
+      "nome": "LITERATURA"
+    },
+    {
+      "id": "filme",
+      "nome": "FILME / CINEMA"
+    },
+    {
+      "id": "musica",
+      "nome": "MÚSICA / PAISAGEM SONORA"
+    },
+    {
+      "id": "lugar",
+      "nome": "LUGAR / ARQUITETURA"
+    },
+    {
+      "id": "artes-visuais",
+      "nome": "ARTES VISUAIS & FOTOGRAFIA"
+    },
+    {
+      "id": "poema",
+      "nome": "POESIA & ENSAIO"
+    },
+    {
+      "id": "outro",
+      "nome": "FORMATO CULTURAL"
+    }
+  ],
+  "obras": []
+}
