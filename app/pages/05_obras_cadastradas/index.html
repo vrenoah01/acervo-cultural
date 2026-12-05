@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LATINA — Área de Membros (Obras Cadastradas)</title>
+
+  <!-- Bootstrap 5 CSS Local -->
+  <link href="../../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="min-vh-100 d-flex flex-column">
+
+  <!-- Header / Navigation Bar -->
+  <nav class="navbar navbar-expand-md border-bottom sticky-top" style="background-color: var(--bg-surface); border-color: var(--card-border) !important;">
+    <div class="container-xl d-flex justify-content-between align-items-center py-3 py-md-4">
+      <a class="font-headline fw-bold text-dark text-decoration-none fs-3 tracking-tight" href="../../index.html">LATINA</a>
+      
+      <button aria-controls="navObrasCad" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler border-0 shadow-none text-dark d-md-none" data-bs-target="#navObrasCad" data-bs-toggle="collapse" type="button">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navObrasCad">
+        <div class="navbar-nav mx-auto d-flex flex-column flex-md-row gap-2 gap-md-4 py-3 py-md-0">
+          <a class="nav-link-custom" href="#">Música</a>
+          <a class="nav-link-custom" href="#">Filmes</a>
+          <a class="nav-link-custom" href="#">Livros</a>
+          <a class="nav-link-custom" href="#">Artistas</a>
+          <a class="nav-link-custom" href="#">Lugares</a>
+          <a class="nav-link-custom" href="#">Cultura</a>
+        </div>
+
+        <div class="d-flex align-items-center pt-2 pt-md-0">
+          <a class="nav-link-custom text-dark fw-semibold" href="#">Explore</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow-1">
+    
+    <!-- Hero / Welcome Section -->
+    <section class="container-xl text-center py-4 py-md-5 my-2 my-md-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+          <h1 id="welcome-heading" class="font-headline fw-bold mb-4 text-dark" style="font-size: clamp(2rem, 5vw + 0.5rem, 3rem); letter-spacing: -0.02em;">
+            Bem-vinda(o) ao Arquivo.
+          </h1>
+          <p class="text-secondary mx-auto mb-4" style="font-size: clamp(0.95rem, 2vw, 1rem); line-height: 1.65; max-width: 580px; color: var(--text-muted) !important;">
+            Agora você faz parte da nossa comunidade. Como membro, você tem acesso exclusivo à publicação de obras, notícias curadas e nossa área de membros dedicada à preservação da herança latina.
+          </p>
+          <div class="pt-2">
+            <a href="../04_cadastro_obra/index.html" class="btn-publicar text-uppercase">
+              PUBLICAR NOVA OBRA &nbsp;↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obras do Arquivo Section -->
+    <section id="obras-arquivo" class="container-xl py-4 mb-5">
+      <!-- Section Header with Divider -->
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3 mb-4 border-bottom" style="border-color: var(--card-border) !important;">
+        <h2 class="font-headline fw-bold mb-0 text-dark" style="font-size: clamp(1.25rem, 3vw, 1.375rem);">
+          Obras do Arquivo
+        </h2>
+        <span id="obras-count" class="text-uppercase fw-semibold" style="font-size: 0.6875rem; letter-spacing: 0.08em; color: #888884;">
+          CARREGANDO REGISTROS...
+        </span>
+      </div>
+
+      <!-- Cards Grid (3 Columns on Desktop) — Preenchido dinamicamente via JSON Server + Cloudinary -->
+      <div id="obras-grid" class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col-12">
+          <div class="obras-state-box text-center py-5">
+            <p class="mb-0 text-secondary">Carregando obras cadastradas...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Sticky Footer) -->
+  <footer class="footer-custom mt-auto py-4 py-md-5">
+    <div class="container-xl d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-4">
+      <span class="font-headline fw-bold text-dark fs-4">LATINA</span>
+      
+      <nav class="d-flex flex-wrap gap-4" style="font-size: 0.84375rem;">
+        <a class="nav-link-custom text-decoration-none" href="#obras-arquivo">Arquivos</a> 
+        <a class="nav-link-custom text-decoration-none" href="#">Sobre</a>
+        <a class="nav-link-custom text-decoration-none" href="../04_cadastro_obra/index.html">Enviar</a>
+        <a class="nav-link-custom text-decoration-none" href="#">Legal</a>
+      </nav>
+
+      <div class="text-secondary" style="font-size: 0.75rem; color: #777775 !important;">
+        © 2024 LATINA. An archival lens on Latin American heritage.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Local -->
+  <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
