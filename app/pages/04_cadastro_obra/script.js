@@ -306,7 +306,27 @@
     return { autorNome, artistaId };
   }
 
+  function salvarObraFallbackLocal(novaObra) {
+    try {
+      const raw = localStorage.getItem('latina_obras_fallback');
+      const lista = raw ? JSON.parse(raw) : [];
+      const atualizada = Array.isArray(lista) ? lista : [];
+      atualizada.unshift(novaObra);
+      localStorage.setItem('latina_obras_fallback', JSON.stringify(atualizada));
+    } catch (err) {
+      console.error('Erro ao salvar obra no armazenamento local de fallback:', err);
+    }
+    return novaObra;
+  }
+
   async function salvarObraApi(novaObra) {
+    const isLocal =
+      typeof config.isLocalEnvironment === 'function' ? config.isLocalEnvironment() : true;
+
+    if (!isLocal) {
+      return salvarObraFallbackLocal(novaObra);
+    }
+
     let response;
     try {
       response = await fetch(`${API_BASE_URL}/obras`, {

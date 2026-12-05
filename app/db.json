@@ -30,5 +30,31 @@
       "nome": "FORMATO CULTURAL"
     }
   ],
-  "obras": []
+  "obras": [
+    {
+      "id": "6wCtrJ97KPc",
+      "titulo": "macondo",
+      "categoria": "filme",
+      "categoriaLabel": "FILME / CINEMA",
+      "descricao": "uma obra pra la de boa",
+      "imagem_capa": "https://res.cloudinary.com/mlofl8qo/image/upload/v1796439834/auaac90gpbrhpaurq3g2.jpg",
+      "imagem_public_id": "auaac90gpbrhpaurq3g2",
+      "artista_id": "usr_1796439721164",
+      "autor": "Paulinho",
+      "criadoEm": "2026-12-05T03:03:55.424Z"
+    },
+    {
+      "id": "eQ5lKkAWB4g",
+      "titulo": "cem anos de solidão",
+      "categoria": "livro",
+      "categoriaLabel": "LITERATURA",
+      "descricao": "obra classica de Gabriel garcia marquez",
+      "imagem_capa": "https://res.cloudinary.com/mlofl8qo/image/upload/v1796439893/otxc2fybaqffpouwmcxz.png",
+      "imagem_public_id": "otxc2fybaqffpouwmcxz",
+      "artista_id": "usr_1796439721164",
+      "autor": "Paulinho",
+      "criadoEm": "2026-12-05T03:04:54.549Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

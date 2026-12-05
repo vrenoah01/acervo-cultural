@@ -105,12 +105,18 @@
     };
   }
 
+  function isLocalEnvironment() {
+    const hostname = global.location && global.location.hostname ? global.location.hostname : '';
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '';
+  }
+
   global.LATINA_CONFIG = {
     API_BASE_URL,
     GUTENDEX_API_URL,
     OPEN_LIBRARY_API_URL,
     CLOUDINARY,
     CATEGORY_LABELS,
+    isLocalEnvironment,
     isCloudinaryUrl,
     buildCloudinaryUrl,
     buildCloudinarySrcSet,

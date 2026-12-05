@@ -8,6 +8,9 @@
   },
   "scripts": {
     "api": "json-server app/db.json --port 3001",
+    "build": "node scripts/build-gh-pages.mjs",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist --dotfiles",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -20,7 +23,7 @@
   "bugs": {
     "url": "https://github.com/vrenoah01/acervo-cultural/issues"
   },
-  "homepage": "https://github.com/vrenoah01/acervo-cultural#readme",
+  "homepage": "https://vrenoah01.github.io/acervo-cultural/",
   "dependencies": {
     "bootstrap": "^5.3.3",
     "jquery": "^4.0.0",

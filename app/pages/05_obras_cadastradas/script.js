@@ -209,10 +209,46 @@
     attachImageFallbacks();
   }
 
+  function lerObrasFallbackLocal() {
+    try {
+      const raw = localStorage.getItem('latina_obras_fallback');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  async function carregarObrasEstaticas() {
+    const response = await fetch('../../db.json');
+    if (!response.ok) {
+      throw new Error(`Não foi possível carregar o arquivo db.json (HTTP ${response.status}).`);
+    }
+    const db = await response.json();
+    const obrasDb = Array.isArray(db && db.obras) ? db.obras : [];
+    const obrasLocais = lerObrasFallbackLocal();
+    const mapa = new Map();
+    [...obrasLocais, ...obrasDb].forEach((obra) => {
+      if (obra && obra.id && !mapa.has(obra.id)) {
+        mapa.set(obra.id, obra);
+      }
+    });
+    return Array.from(mapa.values());
+  }
+
   async function carregarObras() {
     renderLoadingState();
 
+    const isLocal =
+      typeof config.isLocalEnvironment === 'function' ? config.isLocalEnvironment() : true;
+
     try {
+      if (!isLocal) {
+        const obras = await carregarObrasEstaticas();
+        renderObras(obras);
+        return;
+      }
+
       const response = await fetch(`${API_BASE_URL}/obras`);
       if (!response.ok) {
         throw new Error(`Servidor respondeu com status HTTP ${response.status}.`);
@@ -221,9 +257,11 @@
       const obras = await response.json();
       renderObras(obras);
     } catch (err) {
-      console.error('Erro ao buscar obras no JSON Server:', err);
+      console.error('Erro ao buscar obras:', err);
       renderErrorState(
-        `Verifique se o servidor fake está ativo com "npm run api" (${API_BASE_URL}/obras).`
+        isLocal
+          ? `Verifique se o servidor fake está ativo com "npm run api" (${API_BASE_URL}/obras).`
+          : 'Não foi possível carregar o arquivo db.json publicado no GitHub Pages.'
       );
     }
   }

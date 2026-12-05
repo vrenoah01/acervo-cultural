@@ -35,14 +35,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     try {
-        const response = await fetch(`${API_BASE_URL}/obras`);
-        if (response.ok) {
-            const obras = await response.json();
-            if (Array.isArray(obras) && obras.length > 0) {
-                window.location.replace('../05_obras_cadastradas/index.html');
+        const isLocal =
+            typeof config.isLocalEnvironment === 'function' ? config.isLocalEnvironment() : true;
+
+        if (isLocal) {
+            const response = await fetch(`${API_BASE_URL}/obras`);
+            if (response.ok) {
+                const obras = await response.json();
+                if (Array.isArray(obras) && obras.length > 0) {
+                    window.location.replace('../05_obras_cadastradas/index.html');
+                }
+            }
+        } else {
+            const response = await fetch('../../db.json');
+            if (response.ok) {
+                const db = await response.json();
+                const obras = Array.isArray(db && db.obras) ? db.obras : [];
+                if (obras.length > 0) {
+                    window.location.replace('../05_obras_cadastradas/index.html');
+                }
             }
         }
     } catch (err) {
-        // Mantém a página de estado vazio caso o JSON Server esteja desligado
+        // Mantém a página de estado vazio caso o servidor não esteja disponível
     }
 });
