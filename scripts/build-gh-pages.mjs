@@ -7,45 +7,6 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
-// Mapeia arquivos de vendor para caminhos planos em dist/vendor/ (sem subpastas "dist/" ou "node_modules/")
-const vendorMappings = [
-  {
-    srcRel: 'node_modules/bootstrap/dist/css/bootstrap.min.css',
-    destRel: 'vendor/bootstrap.min.css'
-  },
-  {
-    srcRel: 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
-    destRel: 'vendor/bootstrap.bundle.min.js'
-  },
-  {
-    srcRel: 'node_modules/jquery/dist/jquery.min.js',
-    destRel: 'vendor/jquery.min.js'
-  },
-  {
-    srcRel: 'node_modules/jquery-mask-plugin/dist/jquery.mask.min.js',
-    destRel: 'vendor/jquery.mask.min.js'
-  }
-];
-
-function rewriteHtmlVendorPaths(dir) {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      rewriteHtmlVendorPaths(fullPath);
-    } else if (entry.isFile() && entry.name.endsWith('.html')) {
-      let html = fs.readFileSync(fullPath, 'utf8');
-      const original = html;
-      for (const { srcRel, destRel } of vendorMappings) {
-        html = html.split(srcRel).join(destRel);
-      }
-      if (html !== original) {
-        fs.writeFileSync(fullPath, html, 'utf8');
-      }
-    }
-  }
-}
-
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
@@ -75,24 +36,10 @@ const redirectHtml = `<!DOCTYPE html>
 `;
 fs.writeFileSync(path.join(distDir, 'index.html'), redirectHtml, 'utf8');
 
-// Copia app/ e assets/
+// Copia app/ e assets/ (dependências externas agora são carregadas diretamente via CDN)
 fs.cpSync(path.join(rootDir, 'app'), path.join(distDir, 'app'), { recursive: true });
 if (fs.existsSync(path.join(rootDir, 'assets'))) {
   fs.cpSync(path.join(rootDir, 'assets'), path.join(distDir, 'assets'), { recursive: true });
 }
 
-// Copia os arquivos de vendor para dist/vendor/
-for (const { srcRel, destRel } of vendorMappings) {
-  const src = path.join(rootDir, srcRel);
-  const dest = path.join(distDir, destRel);
-  if (!fs.existsSync(src)) {
-    throw new Error(`Arquivo de dependência ausente: ${srcRel}`);
-  }
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.copyFileSync(src, dest);
-}
-
-// Reescreve caminhos de node_modules/... para vendor/... apenas na saída dist/
-rewriteHtmlVendorPaths(path.join(distDir, 'app'));
-
-console.log('Build para GitHub Pages gerado com sucesso em dist/ (vendor plano)');
+console.log('Build para GitHub Pages gerado com sucesso em dist/ (dependencias via CDN)');
