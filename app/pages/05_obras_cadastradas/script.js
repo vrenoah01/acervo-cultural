@@ -196,9 +196,15 @@
                   ${escapeHtml(obra.descricao)}
                 </p>
               </div>
-              <div class="card-meta-footer d-flex justify-content-between align-items-center gap-2">
+              <div class="card-meta-footer d-flex justify-content-between align-items-center gap-2 flex-wrap">
                 <span>${escapeHtml(authorLabel)}</span>
-                ${downloadMarkup}
+                <div class="d-flex align-items-center gap-3">
+                  ${downloadMarkup}
+                  <button type="button" class="btn-excluir-obra" data-delete-id="${escapeHtml(obra.id)}" data-delete-title="${escapeHtml(obra.titulo)}" aria-label="Excluir obra ${escapeHtml(obra.titulo)}">
+                    <span class="material-symbols-outlined" style="font-size: 1rem;">delete</span>
+                    <span>Excluir</span>
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -219,6 +225,70 @@
     }
   }
 
+  function lerObrasExcluidasLocal() {
+    try {
+      const raw = localStorage.getItem('latina_obras_excluidas');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function excluirObraFallbackLocal(obraId) {
+    const idStr = String(obraId);
+    const obrasLocais = lerObrasFallbackLocal().filter((obra) => String(obra.id) !== idStr);
+    localStorage.setItem('latina_obras_fallback', JSON.stringify(obrasLocais));
+
+    const excluidas = lerObrasExcluidasLocal();
+    if (!excluidas.includes(idStr)) {
+      excluidas.push(idStr);
+      localStorage.setItem('latina_obras_excluidas', JSON.stringify(excluidas));
+    }
+  }
+
+  async function excluirObra(obraId, titulo, buttonEl) {
+    if (!obraId) return;
+
+    const confirmado = window.confirm(`Deseja realmente excluir a obra "${titulo || 'selecionada'}"?`);
+    if (!confirmado) return;
+
+    const isLocal =
+      typeof config.isLocalEnvironment === 'function' ? config.isLocalEnvironment() : true;
+
+    if (buttonEl) {
+      buttonEl.disabled = true;
+    }
+
+    try {
+      if (!isLocal) {
+        excluirObraFallbackLocal(obraId);
+        await carregarObras();
+        return;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/obras/${encodeURIComponent(obraId)}`, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) {
+        throw new Error(`Servidor respondeu com status HTTP ${response.status}.`);
+      }
+
+      await carregarObras();
+    } catch (err) {
+      console.error('Erro ao excluir obra:', err);
+      window.alert(
+        isLocal
+          ? `Não foi possível excluir a obra. Verifique se o JSON Server está ativo com "npm run api" (${API_BASE_URL}/obras).`
+          : 'Não foi possível excluir a obra neste momento. Tente novamente.'
+      );
+      if (buttonEl) {
+        buttonEl.disabled = false;
+      }
+    }
+  }
+
   async function carregarObrasEstaticas() {
     const response = await fetch('../../db.json');
     if (!response.ok) {
@@ -227,9 +297,10 @@
     const db = await response.json();
     const obrasDb = Array.isArray(db && db.obras) ? db.obras : [];
     const obrasLocais = lerObrasFallbackLocal();
+    const excluidas = new Set(lerObrasExcluidasLocal());
     const mapa = new Map();
     [...obrasLocais, ...obrasDb].forEach((obra) => {
-      if (obra && obra.id && !mapa.has(obra.id)) {
+      if (obra && obra.id && !excluidas.has(String(obra.id)) && !mapa.has(obra.id)) {
         mapa.set(obra.id, obra);
       }
     });
@@ -264,6 +335,16 @@
           : 'Não foi possível carregar o arquivo db.json publicado no GitHub Pages.'
       );
     }
+  }
+
+  if (obrasGrid) {
+    obrasGrid.addEventListener('click', (event) => {
+      const deleteBtn = event.target.closest('button[data-delete-id]');
+      if (!deleteBtn) return;
+      const obraId = deleteBtn.getAttribute('data-delete-id');
+      const titulo = deleteBtn.getAttribute('data-delete-title') || '';
+      excluirObra(obraId, titulo, deleteBtn);
+    });
   }
 
   loadCurrentUser();
