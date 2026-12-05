@@ -24,6 +24,7 @@
   "dependencies": {
     "bootstrap": "^5.3.3",
     "jquery": "^4.0.0",
+    "jquery-mask-plugin": "^1.14.16",
     "json-server": "^1.0.0-beta.15",
     "uuid": "^14.0.2"
   },

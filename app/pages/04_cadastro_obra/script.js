@@ -99,6 +99,16 @@
 
   function showFormFeedback(message, type) {
     if (!feedbackBox) return;
+    if (window.jQuery) {
+      window.jQuery(feedbackBox)
+        .stop(true, true)
+        .hide()
+        .text(message)
+        .removeClass('d-none feedback-error feedback-success')
+        .addClass(type === 'success' ? 'feedback-success' : 'feedback-error')
+        .fadeIn(200);
+      return;
+    }
     feedbackBox.textContent = message;
     feedbackBox.classList.remove('d-none', 'feedback-error', 'feedback-success');
     feedbackBox.classList.add(type === 'success' ? 'feedback-success' : 'feedback-error');
@@ -133,8 +143,17 @@
     }
     previewObjectUrl = URL.createObjectURL(file);
     if (uploadPreview) {
-      uploadPreview.src = previewObjectUrl;
-      uploadPreview.classList.remove('d-none');
+      if (window.jQuery) {
+        window.jQuery(uploadPreview)
+          .stop(true, true)
+          .hide()
+          .attr('src', previewObjectUrl)
+          .removeClass('d-none')
+          .fadeIn(220);
+      } else {
+        uploadPreview.src = previewObjectUrl;
+        uploadPreview.classList.remove('d-none');
+      }
     }
     if (uploadIcon) {
       uploadIcon.classList.add('d-none');

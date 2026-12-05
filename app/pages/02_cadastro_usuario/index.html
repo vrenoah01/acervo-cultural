@@ -49,21 +49,21 @@
             <!-- Username Field -->
             <div class="d-flex flex-column gap-1">
                 <label class="fw-semibold text-dark" style="font-size: 0.875rem; letter-spacing: 0.02em;" for="username">Nome de Usuário</label>
-                <input class="editorial-input w-100 text-dark" id="username" minlength="3" name="username" required type="text">
+                <input class="editorial-input w-100 text-dark" id="username" minlength="3" maxlength="80" pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]{3,80}$" name="username" required type="text">
                 <span class="validation-message" aria-live="polite"></span>
             </div>
 
             <!-- Email Field -->
             <div class="d-flex flex-column gap-1">
                 <label class="fw-semibold text-dark" style="font-size: 0.875rem; letter-spacing: 0.02em;" for="email">Endereço de Email</label>
-                <input class="editorial-input w-100 text-dark" id="email" name="email" required type="email">
+                <input class="editorial-input w-100 text-dark" id="email" minlength="5" maxlength="120" name="email" required type="email">
                 <span class="validation-message" aria-live="polite"></span>
             </div>
 
             <!-- Phone Field -->
             <div class="d-flex flex-column gap-1">
                 <label class="fw-semibold text-dark" style="font-size: 0.875rem; letter-spacing: 0.02em;" for="phone">Telefone</label>
-                <input class="editorial-input w-100 text-dark" id="phone" minlength="10" name="phone" pattern="^\(?\d{2}\)?[\s-]?\d{4,5}-?\d{4}$" required type="tel">
+                <input class="editorial-input w-100 text-dark" id="phone" minlength="14" maxlength="15" name="phone" pattern="^\(\d{2}\)\s?\d{4,5}-\d{4}$" placeholder="(11) 99999-9999" required type="tel" autocomplete="tel">
                 <span class="validation-message" aria-live="polite"></span>
             </div>
 
@@ -76,10 +76,19 @@
 
             <!-- Password Field -->
             <div class="d-flex flex-column gap-1 mb-2">
-                <label class="fw-semibold text-dark" style="font-size: 0.875rem; letter-spacing: 0.02em;" for="password">Senha</label>
-                <input class="editorial-input w-100 text-dark" id="password" minlength="8" name="password" required type="password">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="fw-semibold text-dark" style="font-size: 0.875rem; letter-spacing: 0.02em;" for="password">Senha</label>
+                    <button type="button" id="toggle-password" class="btn btn-link p-0 text-secondary text-decoration-none d-inline-flex align-items-center gap-1" style="font-size: 0.75rem;" aria-label="Alternar visibilidade da senha">
+                        <span class="material-symbols-outlined" style="font-size: 1rem;">visibility</span>
+                        <span>Mostrar</span>
+                    </button>
+                </div>
+                <input class="editorial-input w-100 text-dark" id="password" minlength="8" maxlength="64" name="password" required type="password">
                 <span class="validation-message" aria-live="polite"></span>
             </div>
+
+            <!-- Feedback Global do Formulário -->
+            <div id="form-feedback" class="validation-message text-center" role="alert" aria-live="polite"></div>
 
             <!-- Submit Button -->
             <button class="w-100 bg-dark text-white fw-semibold py-3 mt-2 border border-dark text-uppercase" style="letter-spacing: 0.05em; font-size: 0.875rem; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; cursor: pointer;" type="submit">
@@ -102,9 +111,9 @@
             LATINA
         </div>
         <nav class="d-flex gap-4 flex-wrap" style="font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.05em;">
-            <a class="text-secondary text-decoration-none footer-link" href="/archives">Arquivos</a>
+            <a class="text-secondary text-decoration-none footer-link" href="../05_obras_cadastradas/index.html">Arquivos</a>
             <a class="text-secondary text-decoration-none footer-link" href="/about">Sobre</a>
-            <a class="text-secondary text-decoration-none footer-link" href="/submit">Enviar</a>
+            <a class="text-secondary text-decoration-none footer-link" href="../04_cadastro_obra/index.html">Enviar</a>
             <a class="text-secondary text-decoration-none footer-link" href="/legal">Legal</a>
         </nav>
         <div class="text-secondary" style="font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.05em;">
@@ -115,6 +124,9 @@
 
 <!-- Bootstrap 5.3.3 JS Bundle -->
 <script src="../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery 4.0 & jQuery Mask Plugin (ID 20 e ID 21) -->
+<script src="../../../node_modules/jquery/dist/jquery.min.js"></script>
+<script src="../../../node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
 <script src="./script.js"></script>
 </body>
 </html>
