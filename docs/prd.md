@@ -36,9 +36,9 @@ O diferencial da plataforma é que artistas, escritores e músicos independentes
   > Como um visitante, quero preencher um formulário (Nome, E-mail e Senha) para criar uma conta de usuário padrão.
   
   **Critérios de Aceitação:**
-  - [ ] O e-mail deve ser válido.
-  - [ ] A senha deve conter no mínimo 8 caracteres.
-  - [ ] Todos os campos são obrigatórios.
+  - [X] O e-mail deve ser válido.
+  - [X] A senha deve conter no mínimo 8 caracteres.
+  - [X] Todos os campos são obrigatórios.
 
 - **US04 – Cadastro de Artista Independente:**
   > Como um artista, escritor ou músico, quero marcar uma opção de "Conta de Artista" durante o cadastro, para habilitar as ferramentas de publicação de obras. 
@@ -54,7 +54,7 @@ O diferencial da plataforma é que artistas, escritores e músicos independentes
   > Como um usuário, quero utilizar uma barra de pesquisa para localizar livros, músicas, obras audiovisuais ou autores específicos.
   
   **Critérios de Aceitação:**
-  - [ ] A busca deve funcionar mesmo com o nome parcialmente digitado.
+  - [X] A busca deve funcionar mesmo com o nome parcialmente digitado.
 
 - **US07 – Divisão de categorias:**
   > Como um usuário, quero visualizar uma barra de categorias que separe os conteúdos do site por temas (músicas, filmes, literatura, histórias, etc). 
@@ -67,8 +67,8 @@ O diferencial da plataforma é que artistas, escritores e músicos independentes
   > Como um Artista Independente, quero preencher um formulário com título, categoria, descrição e imagem de capa para divulgar meu trabalho gratuitamente no acervo.
   
   **Critérios de Aceitação:**
-  - [ ] O upload da imagem deve suportar os formatos JPG e PNG.
-  - [ ] Os campos de título, categoria e descrição são obrigatórios.
+  - [X] O upload da imagem deve suportar os formatos JPG e PNG.
+  - [X] Os campos de título, categoria e descrição são obrigatórios.
 
 - **US09 – Gerenciamento de portfólio:**
   > Como um Artista Independente, quero poder editar ou excluir as minhas publicações anteriores, para manter meu perfil atualizado para o público.
