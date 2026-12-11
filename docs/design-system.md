@@ -15,7 +15,6 @@ O Design System da Latina adota uma abordagem **editorial minimalista contempor�
 2. **Mobile First & Fluidez:** Construído desde a menor resolução (375px) até telas ultra-wide (1440px+), priorizando dimensionamentos relativos (`rem`, `em`, `%`, `vw`, `vh`) e funções CSS fluidas (`clamp()`).
 3. **Legibilidade & Hierarquia:** Combinação clássica e harmoniosa de tipografia serifada de alta presença (*Playfair Display*) para títulos de impacto e sem serifa moderna (*Inter*) para corpos de texto densos e formulários.
 4. **Interação Deliberada e Suave:** Transições cromáticas puras e suaves nos botões (`0.3s ease`), sem efeitos visuais poluídos, reflexos ou sombras desnecessárias.
-5. **Acessibilidade e Contraste:** Conformidade com as diretrizes WCAG 2.1 nível AA, garantindo distinção nítida entre superfícies, tipografias e elementos interativos.
 
 ---
 
